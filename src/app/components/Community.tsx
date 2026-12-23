@@ -197,6 +197,9 @@ export default function Community({ onNavigate, onLogout }: CommunityProps) {
           <p className="text-white/60 text-base md:text-xl mb-8 md:mb-10 max-w-3xl">
             Connect with fellow gamers and share your achievements
           </p>
+          <p className="-mt-6 mb-8 text-xs text-amber-300/70">
+            Backend services have been retired. This page displays static preview data.
+          </p>
 
           <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-6 md:p-8 mb-8 shadow-xl transition-shadow duration-300">
             <textarea

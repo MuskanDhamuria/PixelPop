@@ -257,6 +257,9 @@ export default function Friends({ onNavigate, onLogout }: FriendsProps) {
                 Friends
               </h1>
               <p className="text-white/60 text-base md:text-xl mt-2">{friends.length} friends</p>
+              <p className="mt-1 text-xs text-amber-300/70">
+                Backend services have been retired. This page displays static preview data.
+              </p>
             </div>
           </div>
 

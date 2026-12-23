@@ -4,19 +4,19 @@ PixelPop is a React + Vite web app for gamers to connect, compete, and explore c
 https://muskandhamuria.github.io/PixelPop/ 
 
 ## Features
-- Single Google OAuth authentication flow (Supabase)
+- Built-in demo session with no sign-in or external account required
 - Dashboard experience for signed-in users
 - Leaderboard view
 - Community section
 - Friends page with chat features
 - Chatbot page
 - Profile page
-- Supabase-backed auth and Edge Function API integration
+- Static local data for games, rankings, community, friends, and profiles
 
 ## Tech Stack
 - React 18
 - TypeScript
 - Vite 6
 - Tailwind CSS 4
-- Supabase (Auth + Edge Functions)
+- In-browser static data service (no database required)
 

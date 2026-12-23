@@ -113,6 +113,9 @@ export default function Profile({ onNavigate, onLogout }: ProfileProps) {
                     Level {userProfile.level}
                   </div>
                 </div>
+                <p className="-mt-2 mb-4 text-xs text-amber-300/70">
+                  Backend services have been retired. This profile displays static preview data.
+                </p>
 
                 {/* XP Progress */}
                 <div className="mb-4">

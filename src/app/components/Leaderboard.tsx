@@ -115,6 +115,9 @@ export default function Leaderboard({ onNavigate, onLogout }: LeaderboardProps) 
           <p className="text-white/60 text-base md:text-xl mb-8 md:mb-10 max-w-2xl">
             Top players across all games
           </p>
+          <p className="-mt-6 mb-8 text-xs text-amber-300/70">
+            Backend services have been retired. This page displays static preview data.
+          </p>
 
           {!loading && !error && leaderboardData.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">

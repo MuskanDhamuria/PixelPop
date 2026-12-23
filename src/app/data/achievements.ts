@@ -1,4 +1,3 @@
-import { apiGet, apiPost } from '../utils/api';
 
 export interface Achievement {
   id: string;
@@ -104,16 +103,7 @@ export const achievements: Achievement[] = [
 ];
 
 export const fetchAchievements = async () => {
-  const backendAchievements = await apiGet<Achievement[]>('/achievements');
-  const missingAchievement = achievements.some(
-    (achievement) => !backendAchievements.some((backendAchievement) => backendAchievement.id === achievement.id)
-  );
-
-  if (!missingAchievement) {
-    return backendAchievements;
-  }
-
-  return apiPost<Achievement[]>('/achievements/seed', { achievements });
+  return structuredClone(achievements);
 };
 
 export const getRarityColor = (rarity: Achievement['rarity']) => {

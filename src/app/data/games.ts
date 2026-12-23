@@ -1,4 +1,3 @@
-import { apiGet, apiPost } from '../utils/api';
 import flappyFrostImage from '../../assets/flappyfrost.png';
 import globeDashImage from '../../assets/globedash.png';
 import guessTopiaImage from '../../assets/guesstopia.png';
@@ -134,23 +133,20 @@ const normalizeGame = (game: Game): Game => ({
 });
 
 export const fetchGames = async (): Promise<Game[]> => {
-  try {
-    const backendGames = await apiGet<Game[]>('/games');
-    if (backendGames.length > 0) {
-      return backendGames.map(normalizeGame);
-    }
-
-    const seededGames = await apiPost<Game[]>('/games/seed', { games });
-    return seededGames.map(normalizeGame);
-  } catch (error) {
-    console.error('Failed to load games from backend, using local seed:', error);
-    return games.map(normalizeGame);
-  }
+  return structuredClone(games).map(normalizeGame);
 };
 
-export const submitGameReview = (
+export const submitGameReview = async (
   gameId: number,
   rating: number,
   comment: string,
   accessToken: string
-) => apiPost<Game>(`/games/${gameId}/reviews`, { rating, comment }, accessToken);
+) => {
+  void accessToken;
+  const game = games.find((item) => item.id === gameId);
+  if (!game) throw new Error('Game not found.');
+  game.reviews.unshift({ id: crypto.randomUUID(), userId: 'demo-user', username: 'PixelPlayer', rating, comment, helpful: 0, notHelpful: 0, timestamp: new Date().toISOString() });
+  game.reviewCount += 1;
+  game.rating = Number(((game.rating * (game.reviewCount - 1) + rating) / game.reviewCount).toFixed(1));
+  return structuredClone(game);
+};

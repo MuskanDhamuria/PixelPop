@@ -267,6 +267,7 @@ export default function Chatbot({ onNavigate, onLogout }: ChatbotProps) {
               <div>
                 <h1 className="text-3xl font-semibold tracking-tight">PixelBot</h1>
                 <p className="text-sm text-white/55">AI assistant to recommend you games!</p>
+                <p className="mt-1 text-xs text-amber-300/70">Backend services have been retired; responses use static preview data.</p>
               </div>
             </div>
 
